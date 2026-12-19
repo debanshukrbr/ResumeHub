@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign up – ResumeHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="box">
+ <div class="top">
+  <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9 16 3v22L4 31z" fill="#7C3AED"/><path d="M16 3l12 6v22l-12-6z" fill="#EC4899"/></svg>ResumeHub</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिंदी</option></select>
+ </div>
+ <h1 data-i18n="signup_t">Create your account</h1>
+ <p class="sub" data-i18n="signup_s">Free to use. No card needed.</p>
+ <form id="f" novalidate>
+  <label for="name" data-i18n="name">Full name</label>
+  <input id="name" name="name" autocomplete="name" required>
+  <label for="email" data-i18n="email">Email</label>
+  <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+  <label for="password" data-i18n="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+  <label for="confirm" data-i18n="confirm">Confirm password</label>
+  <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+  <button class="btn" type="submit" data-i18n="signup_b">Sign up</button>
+ </form>
+ <button class="btn out" id="g" type="button" data-i18n="google">Continue with Google</button>
+ <div id="msg"></div>
+ <div class="row"><span><span data-i18n="have">Already have an account?</span> <a href="login.html" data-i18n="login_l">Login</a></span></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script>
+(function () {
+  var f = document.getElementById('f');
+  if (!RH.sb) { RH.show(RH.t('e_cfg')); return; }
+  f.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var nm = f.name.value.trim(), em = f.email.value.trim(), pw = f.password.value, b = f.querySelector('button[type=submit]');
+    if (!nm || !em || !pw) return RH.show(RH.t('e_fill'));
+    if (pw.length < 8) return RH.show(RH.t('e_pw'));
+    if (pw !== f.confirm.value) return RH.show(RH.t('e_match'));
+    RH.busy(b, true);
+    var r = await RH.sb.auth.signUp({ email: em, password: pw, options: { data: { full_name: nm }, emailRedirectTo: RH.url('login.html') } });
+    if (r.error) { RH.busy(b, false); return RH.show(RH.err(r.error)); }
+    if (r.data.user && r.data.user.identities && r.data.user.identities.length === 0) { RH.busy(b, false); return RH.show(RH.t('e_exists')); }
+    if (r.data.session) { location.href = 'user-dashboard.html'; return; }
+    f.reset(); RH.busy(b, false); RH.show(RH.t('o_mail'), 'ok');
+  });
+  document.getElementById('g').addEventListener('click', async function () {
+    var r = await RH.sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: RH.url('user-dashboard.html') } });
+    if (r.error) RH.show(RH.err(r.error));
+  });
+})();
+</script>
+</body>
+</html>
