@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ResumeHub – Professional Resume Builder</title>
+<meta name="claude:search" content="ResumeHub is a modern resume builder website homepage with English and Hindi language switching. It shows a purple and pink gradient hero with a tilted sample resume, template features, simple pricing, FAQ and contact. Similar to a SaaS landing page for a CV maker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--tx:#14122B;--mut:#5E5B78;--bd:#E7E3F5;--card:#fff;--soft:#F5F1FF;--v:#7C3AED;--v2:#6D28D9;--p:#EC4899;--btnx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E0B1F;--tx:#F1EEFF;--mut:#A9A4C8;--bd:#2B2650;--card:#171331;--soft:#1D1840;--v:#A78BFA;--v2:#8B5CF6;--btnx:#14122B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E0B1F;--tx:#F1EEFF;--mut:#A9A4C8;--bd:#2B2650;--card:#171331;--soft:#1D1840;--v:#A78BFA;--v2:#8B5CF6;--btnx:#14122B;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Plus Jakarta Sans","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+header.sc{border-color:var(--bd)}
+.bar{display:flex;align-items:center;gap:14px;height:68px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo svg{width:32px;height:32px}
+nav.menu{display:flex;align-items:center;gap:26px;margin-left:auto;font-size:15px;font-weight:500;color:var(--mut)}
+nav.menu a:hover{color:var(--v)}
+.acts{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;border:1.5px solid transparent;font:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn.pri{background:linear-gradient(135deg,var(--v2),var(--v));color:var(--btnx);box-shadow:0 8px 20px -8px rgba(124,58,237,.7)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 12px 24px -8px rgba(124,58,237,.8)}
+.btn.out{background:var(--card);border-color:var(--bd);color:var(--tx)}
+.btn.out:hover{border-color:var(--v);color:var(--v)}
+select.lang{min-height:44px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;font-weight:600;font-size:14px;padding:0 10px}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:36px 0 70px}
+.hero:before{content:"";position:absolute;right:-12%;top:-8%;width:62%;height:120%;background:radial-gradient(closest-side at 60% 40%,rgba(167,139,250,.55),transparent 70%),radial-gradient(closest-side at 70% 78%,rgba(236,72,153,.42),transparent 72%);pointer-events:none}
+.hg{position:relative;display:grid;gap:44px;align-items:center}
+.pill{display:inline-block;padding:7px 16px;border:1px solid var(--bd);border-radius:99px;font-size:14px;font-weight:600;color:var(--v);background:var(--card)}
+h1{font-size:clamp(38px,6.6vw,66px);font-weight:800;margin:18px 0 16px}
+h1 .g{background:linear-gradient(90deg,var(--v2),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mut);max-width:30em;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta .btn{min-height:52px;padding:0 26px;font-size:16px}
+.stage{position:relative;display:grid;place-items:center;padding:10px 0}
+.rc{width:100%;max-width:430px;background:#fff;color:#14122B;border-radius:22px;padding:24px;box-shadow:0 30px 60px -20px rgba(76,29,149,.45),0 0 0 1px rgba(124,58,237,.08);transform:rotate(5deg);transition:transform .4s}
+.rc:hover{transform:rotate(2deg) translateY(-4px)}
+.rc .h{display:flex;align-items:center;gap:14px}
+.rc .av{width:68px;height:68px;border-radius:50%;flex:none}
+.rc b.n{display:block;font-size:22px;color:#4F46E5;line-height:1.1}
+.rc small{color:#6B6890;font-size:12px}
+.rc .cols{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px;margin-top:16px;font-size:11.5px;line-height:1.5}
+.rc h6{margin:0 0 4px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.rc .blk{margin-bottom:12px;color:#3D3A5C}
+.rc .co{color:#4F46E5;font-weight:700}
+.rc .sk{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.rc .sk span{background:#F1EEFF;border-radius:6px;padding:2px 8px;font-size:10.5px}
+.tag{position:absolute;left:2%;bottom:8%;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 14px 30px -14px rgba(76,29,149,.5)}
+.tag i{color:#16A34A;font-style:normal;margin-right:6px}
+@media(min-width:900px){.hg{grid-template-columns:1.05fr 1fr}.hero{padding:56px 0 96px}.rc{transform:rotate(7deg)}}
+@media(max-width:899px){
+ .burger{display:grid;place-items:center;margin-left:8px}
+ .acts .hide-m{display:none}
+ nav.menu{display:none;position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px 20px 18px;background:var(--bg);border-bottom:1px solid var(--bd);box-shadow:0 20px 30px -20px rgba(20,18,43,.3)}
+ body.open nav.menu{display:flex}
+ nav.menu a{padding:14px 0;border-bottom:1px solid var(--bd);font-size:16px}
+ nav.menu .btn{margin-top:12px;border-bottom:0}
+ .acts{margin-left:auto}
+}
+@media(min-width:900px){nav.menu .m-only{display:none}}
+/* sections */
+section.s{padding:72px 0}
+section.alt{background:var(--soft)}
+.sh{max-width:620px;margin-bottom:36px}
+.sh h2{font-size:clamp(28px,4.4vw,40px);font-weight:800}
+.sh p{color:var(--mut);margin:10px 0 0}
+.grid3{display:grid;gap:16px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:26px}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--v2),var(--p));color:#fff;margin-bottom:16px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.price{max-width:420px}
+.price .amt{font-size:46px;font-weight:800;margin:6px 0 10px}
+.price p{margin-bottom:20px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:28px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--v);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin:10px 0 0;color:var(--mut)}
+footer{border-top:1px solid var(--bd);padding:48px 0 40px}
+.fg{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.copy{margin-top:28px;color:var(--mut);font-size:13px}
+.copy a{margin-left:16px;color:var(--mut);text-decoration:underline}
+.copy a:hover{color:var(--v)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="hd">
+ <div class="wrap bar">
+  <a class="logo" href="index.html" aria-label="ResumeHub">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9 16 3v22L4 31z" fill="#7C3AED"/><path d="M16 3l12 6v22l-12-6z" fill="#EC4899"/></svg>ResumeHub</a>
+  <nav class="menu" id="menu">
+   <a href="index.html" data-i18n="nav_home">Home</a>
+   <a href="templates.html" data-i18n="nav_templates">Resume Templates</a>
+   <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+   <a href="#faq" data-i18n="nav_faq">FAQ</a>
+   <a href="#contact" data-i18n="nav_contact">Contact</a>
+   <a class="btn out m-only" href="login.html" data-i18n="nav_login">Login</a>
+   <a class="btn pri m-only" href="signup.html" data-i18n="nav_start">Get Started for Free</a>
+  </nav>
+  <div class="acts">
+   <a class="btn pri hide-m" href="signup.html" data-i18n="nav_start">Get Started for Free</a>
+   <a class="btn out hide-m" href="login.html" data-i18n="nav_login">Login</a>
+   <select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिंदी</option></select>
+   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="wrap hg">
+  <div>
+   <span class="pill" data-i18n="pill">Professional Resume Builder</span>
+   <h1><span data-i18n="h_a">Create Your Perfect</span> <span class="g" data-i18n="h_b">Resume</span> <span data-i18n="h_c">Today</span></h1>
+   <p class="lead" data-i18n="lead">Build a professional resume in minutes with our easy-to-use builder and expert-designed templates.</p>
+   <div class="cta">
+    <a class="btn pri" href="signup.html" data-i18n="btn_create">Create Resume</a>
+    <a class="btn out" href="templates.html" data-i18n="btn_explore">Explore Templates</a>
+   </div>
+  </div>
+  <div class="stage" aria-hidden="true">
+   <div class="rc">
+    <div class="h">
+     <svg class="av" viewBox="0 0 68 68"><rect width="68" height="68" fill="#E9D5FF"/><circle cx="34" cy="26" r="12" fill="#B794F4"/><path d="M10 68c0-14 10-22 24-22s24 8 24 22z" fill="#8B5CF6"/></svg>
+     <div><b class="n">Michael Anderson</b><small>Marketing Director</small></div>
+    </div>
+    <div class="cols">
+     <div>
+      <div class="blk"><h6>About me</h6>Results-driven marketing executive with 10+ years in digital marketing and brand strategy.</div>
+      <div class="blk"><h6>Details</h6>Chicago, IL<br>m.anderson@email.com<br>(555) 345-6789</div>
+     </div>
+     <div>
+      <div class="blk"><h6>Experience</h6><span class="co">Global Brands Corp</span><br>Marketing Director, 2018 – Present<br>• Led a team of 15 professionals<br>• Grew revenue 35% year on year</div>
+      <div class="blk"><h6>Skills</h6><div class="sk"><span>Digital Marketing</span><span>Leadership</span><span>Analytics</span><span>Strategy</span></div></div>
+     </div>
+    </div>
+   </div>
+   <div class="tag"><i>✓</i>ATS-friendly PDF</div>
+  </div>
+ </div>
+</section>
+
+<section class="s alt" id="features">
+ <div class="wrap">
+  <div class="sh"><h2 data-i18n="f_title">Everything you need to get hired</h2></div>
+  <div class="grid3">
+   <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3 data-i18n="f1_t">Expert templates</h3><p data-i18n="f1_d">Clean, ATS-friendly designs for freshers and experienced people.</p></div>
+   <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3 data-i18n="f2_t">Live preview</h3><p data-i18n="f2_d">See every change instantly at desktop, tablet or mobile size.</p></div>
+   <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></div><h3 data-i18n="f3_t">PDF download</h3><p data-i18n="f3_d">Download a sharp A4 resume, ready to send.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="pricing">
+ <div class="wrap">
+  <div class="sh"><h2 data-i18n="p_title">Simple pricing</h2></div>
+  <div class="card price">
+   <h3 data-i18n="p_plan">Free</h3>
+   <div class="amt">₹0</div>
+   <p data-i18n="p_desc">Create, save and download resumes at no cost.</p>
+   <a class="btn pri" href="signup.html" data-i18n="nav_start">Get Started for Free</a>
+  </div>
+ </div>
+</section>
+
+<section class="s alt" id="faq">
+ <div class="wrap">
+  <div class="sh"><h2 data-i18n="q_title">Questions, answered</h2></div>
+  <details><summary><span data-i18n="q1">Is ResumeHub free?</span></summary><p data-i18n="a1">Yes. You can create and download resumes for free.</p></details>
+  <details><summary><span data-i18n="q2">Can I use it on my phone?</span></summary><p data-i18n="a2">Yes. The builder works on phones, tablets and computers.</p></details>
+  <details><summary><span data-i18n="q3">Is my data safe?</span></summary><p data-i18n="a3">Your resumes are private. Only you can open them after you log in.</p></details>
+  <details><summary><span data-i18n="q4">Can I make more than one resume?</span></summary><p data-i18n="a4">Yes. Save as many resumes as you like and edit them anytime.</p></details>
+ </div>
+</section>
+</main>
+
+<footer id="contact">
+ <div class="wrap">
+  <div class="fg">
+   <div><h3 data-i18n="c_title">Questions? Write to us.</h3></div>
+   <a class="btn pri" id="mail" href="#" data-i18n="c_btn">Email us</a>
+  </div>
+  <p class="copy">© 2026 ResumeHub<a href="privacy.html" data-i18n="l_priv">Privacy Policy</a><a href="terms.html" data-i18n="l_terms">Terms of Service</a></p>
+  <p class="copy" style="margin-top:8px"><span data-i18n="l_dev">Developed by</span> Debanshu Kumar</p>
+ </div>
+</footer>
+
+<script>
+(function(){
+var CONTACT_EMAIL='resumehubsupport@gmail.com';
+var T={
+en:{nav_home:'Home',nav_templates:'Resume Templates',nav_pricing:'Pricing',nav_faq:'FAQ',nav_contact:'Contact',nav_start:'Get Started for Free',nav_login:'Login',pill:'Professional Resume Builder',h_a:'Create Your Perfect',h_b:'Resume',h_c:'Today',lead:'Build a professional resume in minutes with our easy-to-use builder and expert-designed templates.',btn_create:'Create Resume',btn_explore:'Explore Templates',f_title:'Everything you need to get hired',f1_t:'Expert templates',f1_d:'Clean, ATS-friendly designs for freshers and experienced people.',f2_t:'Live preview',f2_d:'See every change instantly at desktop, tablet or mobile size.',f3_t:'PDF download',f3_d:'Download a sharp A4 resume, ready to send.',p_title:'Simple pricing',p_plan:'Free',p_desc:'Create, save and download resumes at no cost.',q_title:'Questions, answered',q1:'Is ResumeHub free?',a1:'Yes. You can create and download resumes for free.',q2:'Can I use it on my phone?',a2:'Yes. The builder works on phones, tablets and computers.',q3:'Is my data safe?',a3:'Your resumes are private. Only you can open them after you log in.',q4:'Can I make more than one resume?',a4:'Yes. Save as many resumes as you like and edit them anytime.',c_title:'Questions? Write to us.',c_btn:'Email us',l_priv:'Privacy Policy',l_terms:'Terms of Service',l_dev:'Developed by'},
+hi:{nav_home:'होम',nav_templates:'रेज़्यूमे टेम्पलेट',nav_pricing:'कीमत',nav_faq:'सवाल-जवाब',nav_contact:'संपर्क',nav_start:'मुफ़्त शुरू करें',nav_login:'लॉगिन',pill:'प्रोफ़ेशनल रेज़्यूमे बिल्डर',h_a:'अपना परफ़ेक्ट',h_b:'रेज़्यूमे',h_c:'आज ही बनाएँ',lead:'हमारे आसान बिल्डर और एक्सपर्ट-डिज़ाइन टेम्पलेट से मिनटों में प्रोफ़ेशनल रेज़्यूमे बनाएँ।',btn_create:'रेज़्यूमे बनाएँ',btn_explore:'टेम्पलेट देखें',f_title:'नौकरी पाने के लिए सब कुछ यहीं',f1_t:'एक्सपर्ट टेम्पलेट',f1_d:'फ्रेशर और अनुभवी, दोनों के लिए साफ़ और ATS-फ्रेंडली डिज़ाइन।',f2_t:'लाइव प्रिव्यू',f2_d:'हर बदलाव डेस्कटॉप, टैबलेट या मोबाइल साइज़ में तुरंत देखें।',f3_t:'PDF डाउनलोड',f3_d:'भेजने के लिए तैयार, साफ़ A4 रेज़्यूमे डाउनलोड करें।',p_title:'सरल कीमत',p_plan:'फ़्री',p_desc:'बिना किसी खर्च के रेज़्यूमे बनाएँ, सेव करें और डाउनलोड करें।',q_title:'आपके सवाल, हमारे जवाब',q1:'क्या ResumeHub मुफ़्त है?',a1:'हाँ। आप मुफ़्त में रेज़्यूमे बना और डाउनलोड कर सकते हैं।',q2:'क्या मैं इसे फ़ोन पर चला सकता हूँ?',a2:'हाँ। बिल्डर फ़ोन, टैबलेट और कंप्यूटर, सभी पर चलता है।',q3:'क्या मेरा डेटा सुरक्षित है?',a3:'आपके रेज़्यूमे प्राइवेट हैं। लॉगिन के बाद सिर्फ़ आप ही उन्हें खोल सकते हैं।',q4:'क्या मैं एक से ज़्यादा रेज़्यूमे बना सकता हूँ?',a4:'हाँ। जितने चाहें रेज़्यूमे सेव करें और कभी भी एडिट करें।',c_title:'कोई सवाल है? हमें लिखें।',c_btn:'ईमेल करें',l_priv:'प्राइवेसी पॉलिसी',l_terms:'सेवा की शर्तें',l_dev:'डेवलपर:'}
+};
+function $(i){return document.getElementById(i)}
+function setLang(l){
+ if(!T[l])l='en';
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-i18n]').forEach(function(e){var v=T[l][e.getAttribute('data-i18n')];if(v!==undefined)e.textContent=v});
+ $('lang').value=l;
+ try{localStorage.setItem('rh_lang',l)}catch(e){}
+}
+var saved='en';try{saved=localStorage.getItem('rh_lang')||'en'}catch(e){}
+$('lang').addEventListener('change',function(){setLang(this.value)});
+setLang(saved);
+$('mail').href='mailto:'+CONTACT_EMAIL;
+$('burger').addEventListener('click',function(){var o=document.body.classList.toggle('open');this.setAttribute('aria-expanded',o)});
+$('menu').addEventListener('click',function(e){if(e.target.closest('a'))document.body.classList.remove('open')});
+window.addEventListener('scroll',function(){$('hd').classList.toggle('sc',window.scrollY>8)},{passive:true});
+})();
+</script>
+</body>
+</html>
