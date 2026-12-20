@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin - ResumeHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1535;--muted:#6b6485;--bg:#faf8ff;--line:#e7e1f7;--violet:#6d28d9;--pink:#db2777;--grad:linear-gradient(120deg,#6d28d9,#db2777)}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.logo{font-family:Sora,system-ui,sans-serif;font-weight:700;font-size:20px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+button,.btn{font:inherit;font-size:14px;cursor:pointer;border-radius:10px;padding:8px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}
+main{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+h1{font-family:Sora,system-ui,sans-serif;font-size:clamp(24px,5vw,34px);line-height:1.2;margin-bottom:20px}
+h2{font-family:Sora,system-ui,sans-serif;font-size:19px;margin:30px 0 12px}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+.st{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.st b{display:block;font-family:Sora,system-ui,sans-serif;font-size:26px}
+.st span{font-size:13px;color:var(--muted)}
+#q{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px}
+.rl{display:grid;gap:10px}
+.ri{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.ri .tx{flex:1;min-width:0}
+.ri b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ri small{display:block;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:8px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.tag.a{background:#ede9fe;color:var(--violet)}
+.tag.b{background:#fee2e2;color:#b91c1c}
+.blk{color:#b91c1c}
+.unb{background:var(--ink);color:#fff;border-color:var(--ink)}
+.empty{padding:26px;border:1.5px dashed #cfc3ee;border-radius:16px;color:var(--muted);text-align:center;background:#fff}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:480px){.st b{font-size:22px}.st{padding:12px}}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body hidden>
+<header>
+  <a class="logo" href="index.html">ResumeHub</a>
+  <div class="bar">
+    <button id="langBtn" onclick="toggleLang()">हिन्दी</button>
+    <a class="btn" href="user-dashboard.html" data-t="back">Dashboard</a>
+    <button onclick="logout()" data-t="logout">Log out</button>
+  </div>
+</header>
+<main>
+  <h1 data-t="a_title">Admin dashboard</h1>
+  <div class="stats">
+    <div class="st"><b id="s1">0</b><span data-t="a_users">Users</span></div>
+    <div class="st"><b id="s2">0</b><span data-t="a_blocked">Blocked</span></div>
+    <div class="st"><b id="s3">0</b><span data-t="a_resumes">Resumes</span></div>
+  </div>
+  <h2 data-t="a_list">All users</h2>
+  <input id="q" type="search" autocomplete="off" aria-label="Search users">
+  <div class="rl" id="list"></div>
+  <div class="empty" id="empty" data-t="a_empty" hidden>No users found.</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+Object.assign(TEXT.en, {a_title:"Admin dashboard", a_users:"Users", a_blocked:"Blocked", a_resumes:"Resumes", a_list:"All users", a_empty:"No users found.", a_search:"Search by name or email", a_admin:"Admin", a_bl:"Blocked", a_block:"Block", a_unblock:"Unblock", a_joined:"Joined", a_rs:"resumes", a_q_block:"Block this user? They will not be able to log in or use resumes.", a_q_unblock:"Unblock this user?", a_done_b:"User blocked", a_done_u:"User unblocked", a_err:"Could not load data. Refresh the page.", a_uerr:"Could not update. Try again."});
+Object.assign(TEXT.hi, {a_title:"एडमिन डैशबोर्ड", a_users:"यूज़र", a_blocked:"ब्लॉक", a_resumes:"रिज़्यूमे", a_list:"सभी यूज़र", a_empty:"कोई यूज़र नहीं मिला।", a_search:"नाम या ईमेल से खोजें", a_admin:"एडमिन", a_bl:"ब्लॉक", a_block:"ब्लॉक करें", a_unblock:"अनब्लॉक करें", a_joined:"जुड़े", a_rs:"रिज़्यूमे", a_q_block:"इस यूज़र को ब्लॉक करें? ये लॉगिन या रिज़्यूमे इस्तेमाल नहीं कर पाएगा।", a_q_unblock:"इस यूज़र को अनब्लॉक करें?", a_done_b:"यूज़र ब्लॉक हो गया", a_done_u:"यूज़र अनब्लॉक हो गया", a_err:"डेटा नहीं खुल पाया। पेज रिफ्रेश करें।", a_uerr:"अपडेट नहीं हुआ। फिर कोशिश करें।"});
+
+const E = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let USERS = [];
+
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const rows = USERS.filter((x) => !q || (x.email || "").toLowerCase().includes(q) || (x.full_name || "").toLowerCase().includes(q));
+  document.getElementById("empty").hidden = rows.length > 0;
+  document.getElementById("list").innerHTML = rows.map((x) => {
+    const when = new Date(x.created_at).toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"});
+    const tags = (x.role === "admin" ? '<span class="tag a">' + T("a_admin") + '</span>' : "") + (x.is_blocked ? '<span class="tag b">' + T("a_bl") + '</span>' : "");
+    const btn = x.role === "admin" ? "" :
+      (x.is_blocked
+        ? '<button class="unb" data-id="' + E(x.id) + '" data-b="0">' + T("a_unblock") + '</button>'
+        : '<button class="blk" data-id="' + E(x.id) + '" data-b="1">' + T("a_block") + '</button>');
+    return '<div class="ri"><div class="tx"><b>' + E(x.full_name || x.email) + tags + '</b><small>' + E(x.email) + '</small><small>' +
+      T("a_joined") + ' ' + when + ' | ' + x.n + ' ' + T("a_rs") + '</small></div>' + btn + '</div>';
+  }).join("");
+}
+
+function stats() {
+  document.getElementById("s1").textContent = USERS.length;
+  document.getElementById("s2").textContent = USERS.filter((x) => x.is_blocked).length;
+  document.getElementById("s3").textContent = USERS.reduce((a, x) => a + x.n, 0);
+}
+
+async function load() {
+  const [p, r] = await Promise.all([
+    hub.from("profiles").select("id,email,full_name,role,is_blocked,created_at").order("created_at", {ascending: false}),
+    hub.from("resumes").select("user_id")
+  ]);
+  if (p.error || r.error) { console.error(p.error || r.error); showToast(T("a_err")); return; }
+  const cnt = {};
+  r.data.forEach((x) => { cnt[x.user_id] = (cnt[x.user_id] || 0) + 1; });
+  USERS = p.data.map((x) => Object.assign({}, x, {n: cnt[x.id] || 0}));
+  stats(); render();
+}
+
+async function setBlock(id, block) {
+  if (!confirm(T(block ? "a_q_block" : "a_q_unblock"))) return;
+  const r = await hub.from("profiles").update({is_blocked: block}).eq("id", id).select("id");
+  if (r.error || !r.data || !r.data.length) { console.error(r.error); showToast(T("a_uerr")); return; }
+  const u = USERS.find((x) => x.id === id);
+  if (u) u.is_blocked = block;
+  stats(); render();
+  showToast(T(block ? "a_done_b" : "a_done_u"));
+}
+
+const baseApply = applyLang;
+applyLang = function () {
+  baseApply();
+  document.getElementById("q").placeholder = T("a_search");
+  render();
+};
+
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("list").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-id]");
+  if (b) setBlock(b.dataset.id, b.dataset.b === "1");
+});
+
+applyLang();
+(async () => {
+  const u = await requireLogin();
+  if (!u) return;
+  const me = await hub.from("profiles").select("role,is_blocked").eq("id", u.id).maybeSingle();
+  if (!me.data || me.data.role !== "admin" || me.data.is_blocked) { location.replace("user-dashboard.html"); return; }
+  document.body.hidden = false;
+  load();
+})();
+</script>
+</body>
+</html>
